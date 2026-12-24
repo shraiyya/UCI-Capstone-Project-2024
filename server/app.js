@@ -1,4 +1,7 @@
 require('dotenv').config();
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+    throw new Error("Set SESSION_SECRET before starting the legacy server.");
+}
 const express = require("express");
 const app = express();
 require("./db/conn");
@@ -14,15 +17,6 @@ const path = require('path');
 const fs = require('fs');
 const { REFUSED } = require('dns');
 
-const googleClientid = "798850360771-2del6ft13seuibb2248gsd6i4cr8c7s9.apps.googleusercontent.com";
-const googleClientsecret = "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";
-
-const githubClientid = "Ov23liVZUKrV77dy6Bub";
-const githubClientsecret = "b033432b97d44e3e64fd09980701315def2bfa74";
-
-const linkedinClientid = "86qly5kdhdl4ut";
-const linkedinClientsecret = "jIagr7DQBk9GuQQT";
-
 const port = 6005;
 
 app.use(cors({
@@ -34,7 +28,7 @@ app.use(express.json());
 
 // setup session
 app.use(session({
-    secret: "Swamisamartha123!",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: true
 }));
