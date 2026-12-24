@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Portfolio Builder Studio</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to workspace</a>
+<header class="bar">
+<a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Portfolio Builder</a>
+<div class="bar-right"><span class="privacy">Private workspace</span><button id="clear" class="quiet" type="button">Clear workspace</button></div>
+</header>
+<main id="main">
+<section class="intro">
+<div><h1>Show the work<br>behind your résumé.</h1><p>Find the experience a role calls for. Turn the work you can prove into a portfolio you can share.</p></div>
+<aside><strong>Start with real evidence</strong><p>Use your own text or try a fictional engineer’s application. Your text stays in this tab.</p><button id="sample" class="quiet" type="button">Load sample application</button></aside>
+</section>
+<div class="workspace">
+<nav aria-label="Workspace steps"><a href="#compare">Compare a role</a><a href="#portfolio">Build a portfolio</a></nav>
+<section id="compare" aria-labelledby="compare-heading">
+<div class="section-heading"><div><h2 id="compare-heading">Compare a role</h2><p>See which skills are backed by examples from your résumé.</p></div></div>
+<form id="compare-form">
+<div class="inputs">
+<div><label for="resume">Résumé text</label><textarea id="resume" required maxlength="24000" placeholder="Paste a plain-text résumé. Put one entry or bullet per line."></textarea><label for="resume-file" class="file-label">Or open a .txt file</label><input id="resume-file" type="file" accept=".txt,text/plain"></div>
+<div><label for="posting">Job description</label><textarea id="posting" required maxlength="24000" placeholder="Paste the job requirements, including the preferred section if there is one."></textarea></div>
+</div>
+<p id="input-status" role="status"></p>
+<button class="primary" type="submit">Compare evidence</button>
+</form>
+<div id="results" hidden>
+<div class="score-row"><strong id="score"></strong><div><h3>Evidence coverage</h3><p id="summary" aria-live="polite"></p></div></div>
+<p>The score covers recognized skills. Required skills count twice, and examples score more than mentions.</p>
+<ul class="legend"><li><b class="status backed">Example</b></li><li><b class="status mention">Mention</b></li><li><b class="status gap">Gap</b></li></ul>
+<div id="evidence"></div>
+</div>
+</section>
+<section id="portfolio" aria-labelledby="build-heading">
+<div class="section-heading"><div><h2 id="build-heading">Build a portfolio</h2><p>Review each extracted line. The exported page includes only the fields you edit and approve.</p></div><button class="quiet" id="extract" type="button">Draft from résumé</button></div>
+<div class="inputs editor">
+<form id="profile">
+<label for="name">Name</label><input id="name" name="name" maxlength="70" required placeholder="Your name">
+<label for="headline">Professional headline</label><input id="headline" name="headline" maxlength="120" placeholder="Your focus or current role">
+<label for="selected">Selected work</label><textarea id="selected" name="evidence" maxlength="10000" placeholder="Add one verified example per line."></textarea>
+<label for="skills">Skills</label><input id="skills" name="skills" maxlength="380">
+<label for="url">Project link</label><input id="url" name="url" maxlength="500" placeholder="https://github.com/…">
+<label for="theme">Theme</label><select id="theme"><option value="linen">Linen</option><option value="ink">Ink</option><option value="moss">Moss</option></select>
+<label class="approval"><input id="approve" type="checkbox"> I reviewed the claims and approve this export.</label>
+<button class="primary" type="submit" id="download" disabled>Download website</button>
+<p id="review-status" role="status"></p>
+</form>
+<div class="preview"><h3>Portfolio preview</h3><div id="preview" class="sheet linen" aria-label="Portfolio preview"><h4 id="preview-name">Your name</h4><p id="preview-headline"></p><a id="preview-link" rel="noopener noreferrer" target="_blank" hidden>Project link</a><h5>Selected work</h5><ul id="preview-work"><li>Your examples will appear here.</li></ul><h5>Skills</h5><p id="preview-skills"></p></div></div>
+</div>
+</section>
+</div>
+<footer>Original 2024 capstone by Shreya Pawaskar, Juee Ashtaputre, and Riya Kulkarni.<br>2026 modernization preview.</footer>
+</main>
+</body>
+</html>
