@@ -7,6 +7,8 @@ const keysecret = process.env.SECRET_KEY
 
 
 const userSchema = new mongoose.Schema({
+    credentialsVersion: { type: Number, default: 0 },
+    googleSub: { type: String, unique: true, sparse: true },
     fname: {
         type: String,
         required: true,
@@ -48,13 +50,13 @@ const userSchema = new mongoose.Schema({
 
 // hash password
 
-userSchema.pre("save", async function (next) {
+userSchema.pre("save", async function () {
 
     if (this.isModified("password")) {
         this.password = await bcrypt.hash(this.password, 12);
         //this.cpassword = await bcrypt.hash(this.cpassword, 12);
     }
-    next()
+
 });
 
 
@@ -62,14 +64,14 @@ userSchema.pre("save", async function (next) {
 userSchema.methods.generateAuthtoken = async function () {
     try {
         let token23 = jwt.sign({ _id: this._id }, keysecret, {
-            expiresIn: "7d"
+            expiresIn: "2h", algorithm: "HS256", issuer: "portfolio-builder", audience: "portfolio-builder-client"
         });
 
         this.tokens = this.tokens.concat({ token: token23 });
         await this.save();
         return token23;
     } catch (error) {
-        res.status(422).json(error)
+        throw error
     }
 }
 
