@@ -33,3 +33,7 @@ node tests/evaluate.mjs
 ```
 
 [Security and historical credential remediation](SECURITY.md)
+
+## Security maintenance update
+
+See [SECURITY.md](SECURITY.md) for the dependency migration, local checks, changed authentication behavior, and deployment requirements. Historical credentials require provider-side revocation.
