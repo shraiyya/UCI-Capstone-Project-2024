@@ -55,7 +55,7 @@ const Register = () => {
                 position: "top-center"
             });
         } else if (password.length < 12) {
-            toast.error("password must be 6 char!", {
+            toast.error("Password must be at least 12 characters.", {
                 position: "top-center"
             });
         } else if (cpassword === "") {
@@ -64,7 +64,7 @@ const Register = () => {
             });
         }
         else if (cpassword.length < 12) {
-            toast.error("confirm password must be 6 char!", {
+            toast.error("confirm Password must be at least 12 characters.", {
                 position: "top-center"
             });
         } else if (password !== cpassword) {
