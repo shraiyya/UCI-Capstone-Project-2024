@@ -95,10 +95,10 @@ const userData = [
     "password": "securePassword123",
     "tokens": [
       {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkFsaWNlIEpvaG5zb24iLCJpYXQiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+        "token": ""
       },
       {
-        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI0NTY3ODkwMTIzNCIsIm5hbWUiOiJBbGljZSBKb2huc29uIiwiaWF0IjoxNjIzMzIwMzIyfQ.w5dKjIRJz7MiI6-Zk6c1EP7TyL_P1Kh6IKF0zRgyJ9M"
+        "token": ""
       }
     ]
   }

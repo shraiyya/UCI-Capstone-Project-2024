@@ -12,6 +12,6 @@ export const cases = [
   {id:'optional-transition', job:'Preferred:\nInfrastructure as code\nRequired:\nMachine learning, NLP', resume:'Built sklearn estimators.\nNever used Terraform.\nInterests: NLP', expected:{'Terraform':0,'Machine learning':2,'Natural language processing':1}},
   {id:'explicit-ignore', job:'Node.js required\nNo prior Docker experience required', resume:'Shipped a Node.js service.', expected:{'Node.js':2}},
   {id:'mixed-line', job:'Docker and Kubernetes', resume:'Used Docker but no experience with Kubernetes.', expected:{'Docker':2,'Kubernetes':0}},
-  {id:'unknown-negation-failure', job:'Python and Docker', resume:'Built services without Docker using Python.', expected:{'Python':2,'Docker':0}},
+  {id:'without-negation', job:'Python and Docker', resume:'Built services without Docker using Python.', expected:{'Python':2,'Docker':0}},
   {id:'educational-completion', job:'Natural language processing and Python', resume:'Built an NLP text classifier with CPython.', expected:{'Natural language processing':2,'Python':2}}
 ];

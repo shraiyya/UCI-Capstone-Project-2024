@@ -8,68 +8,22 @@ import JobCard from './Job/JobCard';
 import { Close as CloseIcon } from '@mui/icons-material'; 
 import ViewJobModel from './Job/ViewJobModel'; 
 import Header from '../Login/Header';
-const API_URL_US = 'https://api.adzuna.com/v1/api/jobs/us';
-const API_URL_GB = 'https://api.adzuna.com/v1/api/jobs/gb';
-const API_ID = 'f93d8839';
-const API_KEY = '18141be7cdcf78887fabda94de38a549';
-
 const App = () => {
   const [jobs, setJobs] = useState([]);
   const [loading, setLoading] = useState(true);
   const [customSearch, setCustomSearch] = useState(false);
   const [viewJob, setViewJob] = useState({});
 
+  // The retired provider integration exposed a client credential.
+  // Keep this historical view usable without sending authenticated requests.
   const fetchJobs = async () => {
+    setJobs([]);
     setCustomSearch(false);
-    setLoading(true);
-    try {
-      const response = await fetch(`${API_URL_GB}/search/1?app_id=${API_ID}&app_key=${API_KEY}&results_per_page=20`);
-      const data = await response.json();
-      const tempJobs = data.results.map(job => ({
-        id: job.id,
-        title: job.title,
-        companyName: job.company.display_name,
-        location: job.location.display_name,
-        description: job.description,
-        type: job.contract_time,
-        postedOn: new Date(job.created),
-        skills: job.category.label.split(' ')
-      }));
-      setJobs(tempJobs);
-    } catch (error) {
-      console.error('Error fetching jobs:', error);
-    }
     setLoading(false);
   };
-
-  const fetchJobsCustom = async (jobSearch) => {
-    setLoading(true);
+  const fetchJobsCustom = async () => {
+    setJobs([]);
     setCustomSearch(true);
-    try {
-        const locationParam = jobSearch.location === "us" ? API_URL_US : API_URL_GB;
-        const apiUrl = `${locationParam}/search/1?app_id=${API_ID}&app_key=${API_KEY}&results_per_page=20&what=${jobSearch.title}`;
-        console.log("API URL:", apiUrl);
-        const response = await fetch(apiUrl);
-        const data = await response.json();
-        if (!data.results || data.results.length === 0) {
-          console.log('No jobs found for the given criteria');
-          setJobs([]);
-        } else {
-          const tempJobs = data.results.map(job => ({
-              id: job.id,
-              title: job.title,
-              companyName: job.company.display_name,
-              location: job.location.display_name,
-              description: job.description,
-              type: job.contract_time,
-              postedOn: new Date(job.created),
-              skills: job.category.label.split(' ')
-          }));
-          setJobs(tempJobs);
-        }
-    } catch (error) {
-        console.error('Error fetching custom jobs:', error);
-    }
     setLoading(false);
   };
 
@@ -89,6 +43,7 @@ const App = () => {
       <Box mb={3}>
         <Grid container justifyContent="center">
           <Grid item xs={10}>
+            <p role="status">The historical job-provider integration is retired. Use Portfolio Builder Studio to compare your own job posting.</p>
             <SearchBar fetchJobsCustom={fetchJobsCustom} /> 
             {loading ? (
               <Box display="flex" justifyContent="center"><CircularProgress /></Box>

@@ -1,3 +1,5 @@
+> Historical 2024 documentation. Commands, provider integrations, and product claims below describe the original project. See [current security guidance](SECURITY.md) before use.
+
 # Portfolio Builder
 ## Team Members:
 Shreya Pawaskar, Juee Ashtaputre, Riya Kulkarni
@@ -139,7 +141,7 @@ We welcome contributions to Portfolio Builder! Please follow these steps to cont
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+No root license file is present. The earlier MIT claim could not be verified; confirm reuse terms with the original contributors.
 
 
 

@@ -72,6 +72,10 @@ export function analyze(resume, posting, strategy = 'aliases') {
       if (flags.test(clause)) continue;
       const level = action.test(clause) ? 2 : 1;
       for (const name of matches(clause, vocabulary)) {
+        const denied = vocabulary[name].some(alias => new RegExp(
+          '\\bwithout\\s+(?:using\\s+)?' + escapeRegExp(alias) + '(?:$|[^a-z0-9])', 'i'
+        ).test(clause));
+        if (denied) continue;
         if (!evidence.has(name) || evidence.get(name).level < level) {
           evidence.set(name, { quote, level, line: index + 1 });
         }
