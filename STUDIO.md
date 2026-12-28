@@ -37,12 +37,12 @@ The coverage percentage is earned points divided by available points among detec
 
 | Matcher | Exact outcomes | Synthetic scenarios |
 | --- | ---: | ---: |
-| Exact canonical label | 11/31 | 13 |
-| Alias and clause matcher | 30/31 | 13 |
+| Exact canonical label | 12/31 | 13 |
+| Alias and clause matcher | 31/31 | 13 |
 
 Manually labeled fixtures cover RAG, API design, front-end work, data pipelines, aliases, unsupported roles, and negation. A missing term counts as an error even when expected evidence is absent. The baseline uses the same evidence and weighting rules with canonical labels only. The fixture is intentionally rich in aliases. These numbers do not represent user or production outcomes.
 
-The known failing phrase is “Built services without Docker using Python.” The clause rules treat “Docker” as experience. Inspect the quote. Any broader vocabulary or model should be evaluated against held-out roles and harder negation cases.
+The matcher excludes a skill directly following “without,” including “Built services without Docker using Python.” Inspect every quote: longer negation scopes and unfamiliar phrasing remain limitations. Evaluate broader vocabulary against held-out roles before relying on it.
 
 ## Data, security and privacy
 

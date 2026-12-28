@@ -1,5 +1,7 @@
 # Portfolio Builder Studio
 
+[Open the live demo](https://shraiyya.github.io/Portfolio/demos/portfolio-builder/)
+
 Compare a résumé with a job posting, review the supporting examples, and export a portfolio from the evidence you approve. The studio runs in your browser. It needs no account, API key, dependencies, or backend.
 
 ## Try it
@@ -19,7 +21,7 @@ Open [localhost:8763](http://localhost:8763/). The server delivers static files 
 
 ## Credits
 
-The 2024 UC Irvine capstone was created by Shreya Pawaskar, Juee Ashtaputre, and Riya Kulkarni. That React, Node.js and MongoDB application remains available alongside its [original documentation](README-2024.md). The studio is a 2026 AI-assisted modernization. See [security guidance for the archived stack](STUDIO.md#security-and-privacy) before using it.
+The 2024 UC Irvine capstone was created by Shreya Pawaskar, Juee Ashtaputre, and Riya Kulkarni. That React, Node.js and MongoDB application remains available alongside its [original documentation](README-2024.md). The studio is a 2026 AI-assisted modernization. See [security guidance for the archived stack](STUDIO.md#data-security-and-privacy) before using it.
 
 ## Checks
 
@@ -29,3 +31,5 @@ Use Node.js 22 or later.
 node --test tests/studio.test.mjs
 node tests/evaluate.mjs
 ```
+
+[Security and historical credential remediation](SECURITY.md)
