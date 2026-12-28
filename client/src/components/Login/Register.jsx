@@ -54,7 +54,7 @@ const Register = () => {
             toast.error("password is required!", {
                 position: "top-center"
             });
-        } else if (password.length < 6) {
+        } else if (password.length < 12) {
             toast.error("password must be 6 char!", {
                 position: "top-center"
             });
@@ -63,7 +63,7 @@ const Register = () => {
                 position: "top-center"
             });
         }
-        else if (cpassword.length < 6) {
+        else if (cpassword.length < 12) {
             toast.error("confirm password must be 6 char!", {
                 position: "top-center"
             });

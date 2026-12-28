@@ -154,15 +154,14 @@ const Login = () => {
                         <button className='btn' onClick={loginuser}>Login</button>
                         <p>Don't have an Account? <NavLink to="/register">Sign Up</NavLink> </p>
                     </form>
-                    <GoogleLogin
-                        clientId="798850360771-2del6ft13seuibb2248gsd6i4ffudh2g.apps.googleusercontent.com"
+                    {import.meta.env.VITE_GOOGLE_CLIENT_ID && <GoogleLogin
                         buttonText="Login with Google"
                         onSuccess={googleSuccess}
-                        onFailure={googleError}
+                        onError={googleError}
                         cookiePolicy={'single_host_origin'}
                         className="login-with-google-btn"
 
-                    />
+                    />}
                 </div>
             </section>
             <ToastContainer />
